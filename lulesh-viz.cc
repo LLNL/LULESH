@@ -59,8 +59,8 @@ void DumpToVisit(Domain& domain, int numFiles, int myRank, int numRanks)
   DBfile *db;
 
 
-  sprintf(basename, "lulesh_plot_c%d", domain.cycle());
-  sprintf(subdirName, "data_%d", myRank);
+  snprintf(basename, 32, "lulesh_plot_c%d", domain.cycle());
+  snprintf(subdirName, 32, "data_%d", myRank);
 
 #if USE_MPI
 
@@ -80,7 +80,7 @@ void DumpToVisit(Domain& domain, int numFiles, int myRank, int numRanks)
   if (myiorank == 0) 
     strcpy(fileName, basename);
   else
-    sprintf(fileName, "%s.%03d", basename, myiorank);
+    snprintf(fileName, 64, "%s.%03d", basename, myiorank);
 
   db = (DBfile*)PMPIO_WaitForBaton(bat, fileName, subdirName);
 
